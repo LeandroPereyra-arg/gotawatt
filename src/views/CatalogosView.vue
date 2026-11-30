@@ -165,7 +165,7 @@ async function confirmarCambio() {
         </CampoFormulario>
 
         <div class="fila">
-          <button class="boton" type="submit" :disabled="guardando">{{ guardando ? 'Guardando…' : editandoId ? 'Guardar cambios' : 'Agregar' }}</button>
+          <button class="boton" type="submit" :disabled="guardando || cargando">{{ guardando ? 'Guardando…' : editandoId ? 'Guardar cambios' : 'Agregar' }}</button>
           <button v-if="editandoId" type="button" class="boton secundario" :disabled="guardando" @click="cancelarEdicion">Cancelar</button>
         </div>
       </form>

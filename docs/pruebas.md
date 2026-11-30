@@ -129,8 +129,18 @@ El script crea usuarios temporales de cada rol, ejecuta cada operación con la i
 | Si otro usuario modificaba algo, había que recargar la página para verlo | Supabase Realtime con el composable `useTiempoReal` |
 | El mismo código de «cargando / error» estaba copiado en cada pantalla | Composable `useCarga` |
 | La primera versión de `05_consultas_prueba.sql` probaba las restricciones con sentencias que fallaban, y el SQL Editor se detiene en el primer error | Se reemplazaron por un bloque que captura cada error y muestra «OK» o «FALLA» |
+| `05_consultas_prueba.sql` se cortaba con un error si se ejecutaba un lunes: los datos de prueba ponen la última lectura ese día, y la prueba de «lectura menor a la anterior» chocaba antes con la regla «una lectura por día», un error que el bloque no capturaba | La lectura de prueba se carga con fecha del día siguiente; así siempre la frena la regla que se quiere probar |
+| En Catálogos, si se tocaba «Agregar» antes de que terminara de cargar la lista, el control de nombre repetido del formulario no se hacía y el error llegaba recién desde la base | El botón «Agregar» queda desactivado mientras carga la lista, igual que en Mediciones |
 
-## 6. Cómo repetir las pruebas
+## 6. Repetición de las pruebas (30/11/2026)
+
+Se volvieron a ejecutar todas las pruebas sobre una base creada desde cero con los scripts `01` a `04`:
+
+- `05_consultas_prueba.sql`: todas las consultas correctas y las 5 restricciones con «OK», ejecutado tanto un lunes como otro día (antes de la corrección fallaba los lunes).
+- `06_pruebas_permisos.sql`: **39 de 39** casos con el resultado esperado.
+- Aplicación: recorrido automático en el navegador con los cuatro roles (30 pruebas, incluidas catálogos, reporte duplicado y actualización entre pestañas): **30 de 30** correctas y ningún error en la consola.
+
+## 7. Cómo repetir las pruebas
 
 1. En Supabase > SQL Editor ejecutar `05_consultas_prueba.sql` (cada consulta por separado para ver su resultado) y revisar los mensajes «OK» del bloque de restricciones.
 2. Ejecutar `06_pruebas_permisos.sql` completo: la tabla final tiene que mostrar `ok = true` en las 39 filas.

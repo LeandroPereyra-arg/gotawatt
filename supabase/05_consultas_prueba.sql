@@ -140,8 +140,10 @@ begin
   exception when unique_violation then raise notice 'OK: reporte abierto duplicado rechazado';
   end;
   begin
-    insert into public.lecturas (medidor_id, valor, cargado_por)
-    select medidor_id, valor - 10, admin from public.lecturas where not anulada order by fecha_lectura desc limit 1;
+    -- Se carga con fecha del día siguiente para que no choque con la regla "una lectura por día"
+    insert into public.lecturas (medidor_id, valor, fecha_lectura, cargado_por)
+    select medidor_id, valor - 10, fecha_lectura + interval '1 day', admin
+    from public.lecturas where not anulada order by fecha_lectura desc limit 1;
     raise notice 'FALLA: se aceptó una lectura menor a la anterior';
   exception when raise_exception then raise notice 'OK: lectura menor a la anterior rechazada';
   end;
